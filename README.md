@@ -38,9 +38,9 @@ Before you start, you will need three values from your Cloudinary account:
 5. Tap **Save Configuration** — it will test your connection and take you to the **Dashboard**.
 
 ### Step 2: Install & Connect the Chrome Extension
-1. Download or clone this repository to your computer.
+1. Download the latest `paperbridge-extension-*.zip` from **[GitHub Releases](https://github.com/Ratul121/PaperBridgeV2/releases/latest)** and extract it.
 2. Open `chrome://extensions` in Chrome and enable **Developer mode** (top right).
-3. Click **Load unpacked** and select the `extension/` folder.
+3. Click **Load unpacked** and select the extracted `extension/` folder.
 4. Click the **PaperBridge** icon in your Chrome toolbar.
 5. Enter the **same** Cloud Name, API Key, API Secret, and Target Folder (`paperbridge`), then click **Save & Sync**.
 
