@@ -1,8 +1,8 @@
 <div align="center">
   <img src="website/assets/icons/icon128.png" alt="PaperBridge Logo" width="80" height="80" />
   <h1>PaperBridge</h1>
-  <p><strong>Capture on your phone. Paste on your laptop.</strong></p>
-  <p>A zero-backend personal media bridge powered by your own Cloudinary account.</p>
+  <p><strong>Snap handwritten notes &amp; exam scripts on your phone. Paste straight into ChatGPT or Gemini on your laptop.</strong></p>
+  <p>The fastest way to send handwritten pages from your phone to your laptop clipboard for instant LLM evaluation—no cables, no messaging yourself, and no manual file transfers.</p>
   <p><a href="https://ratul121.github.io/PaperBridgeV2"><strong>Open Live Website →</strong></a></p>
 
   <p>
