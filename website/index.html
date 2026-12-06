@@ -29,31 +29,50 @@
 
   <!-- Main Content -->
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 pb-24 sm:pb-8">
-    <!-- Screen 1: Dashboard (Upload + Recent Media) -->
+    <!-- Screen 1: Dashboard (Landing when unconfigured, Upload + Recent Media when configured) -->
     <section id="screen-dashboard" class="screen space-y-5">
-      <div>
-        <h1 class="text-xl font-bold text-slate-900">Dashboard</h1>
-        <p class="text-sm text-slate-500">Take a photo, record video, or upload from gallery</p>
-      </div>
-
-      <!-- Onboarding Card (shown when unconfigured) -->
-      <div id="dashboard-setup-banner" class="hidden bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-2xl p-5 shadow-sm space-y-3">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full mb-2">Welcome to PaperBridge</span>
-            <h2 class="text-lg font-bold leading-snug">Snap on your phone. Paste on your laptop.</h2>
-            <p class="text-xs text-blue-100 mt-1 leading-relaxed">
-              PaperBridge sends photos and videos directly to your own Cloudinary account—no backend, no shared server. Connect your free Cloudinary account to get started.
-            </p>
+      <!-- Simple Landing Page (shown when unconfigured) -->
+      <div id="dashboard-landing" class="hidden py-6 sm:py-10 space-y-8">
+        <div class="text-center max-w-lg mx-auto space-y-3">
+          <img src="assets/icons/icon128.png" alt="PaperBridge" class="w-16 h-16 rounded-2xl mx-auto shadow-sm" />
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            Snap on your phone.<br />Paste on your laptop.
+          </h1>
+          <p class="text-sm text-slate-500 leading-relaxed">
+            PaperBridge sends photos and videos straight to your own Cloudinary account—no backend, no shared server.
+          </p>
+          <div class="pt-2">
+            <button onclick="window.app.navigate('settings')" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-6 py-3 rounded-xl shadow-sm transition">
+              Get Started →
+            </button>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2 pt-1">
-          <button onclick="window.app.navigate('settings')" class="bg-white text-blue-700 hover:bg-blue-50 text-xs font-semibold px-4 py-2 rounded-xl shadow-sm transition">
-            Connect Cloudinary →
-          </button>
-          <span class="text-[11px] text-blue-100">Takes ~2 minutes</span>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-1">
+            <span class="text-xs font-bold text-blue-600">01</span>
+            <h3 class="text-sm font-semibold text-slate-900">Connect Cloudinary</h3>
+            <p class="text-xs text-slate-500">Add your free Cloudinary Cloud Name, API Key, and Secret in Settings.</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-1">
+            <span class="text-xs font-bold text-blue-600">02</span>
+            <h3 class="text-sm font-semibold text-slate-900">Capture Media</h3>
+            <p class="text-xs text-slate-500">Take a photo or record a video directly from your phone's browser.</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-1">
+            <span class="text-xs font-bold text-blue-600">03</span>
+            <h3 class="text-sm font-semibold text-slate-900">Paste Anywhere</h3>
+            <p class="text-xs text-slate-500">Open the Chrome extension on your laptop and paste into ChatGPT or any app.</p>
+          </div>
         </div>
       </div>
+
+      <!-- Active Dashboard (shown when configured) -->
+      <div id="dashboard-active" class="space-y-5">
+        <div>
+          <h1 class="text-xl font-bold text-slate-900">Dashboard</h1>
+          <p class="text-sm text-slate-500">Take a photo, record video, or upload from gallery</p>
+        </div>
 
       <!-- Image Quality Option -->
       <div class="bg-white border border-slate-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -125,6 +144,7 @@
         <div id="dashboard-recent" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
           <!-- Populated by JS -->
         </div>
+      </div>
       </div>
     </section>
 

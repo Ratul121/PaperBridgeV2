@@ -43,8 +43,9 @@ function renderDashboard() {
   document.getElementById('stat-videos').textContent = videos;
   document.getElementById('stat-storage').textContent = `${(totalBytes / (1024 * 1024)).toFixed(1)} MB`;
 
-  const banner = document.getElementById('dashboard-setup-banner');
-  banner.classList.toggle('hidden', isConfigured());
+  const configured = isConfigured();
+  document.getElementById('dashboard-landing').classList.toggle('hidden', configured);
+  document.getElementById('dashboard-active').classList.toggle('hidden', !configured);
 
   const recentEl = document.getElementById('dashboard-recent');
   const recent = uploads.slice(0, 8);
