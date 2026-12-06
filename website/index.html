@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PaperBridge — Personal Media Bridge</title>
+  <link rel="icon" type="image/png" href="assets/icons/icon48.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <img src="assets/icons/icon48.png" alt="PaperBridge" class="w-7 h-7 rounded-lg" />
+        <span class="font-semibold text-lg tracking-tight text-slate-900">PaperBridge</span>
+      </div>
+      <nav class="hidden sm:flex items-center gap-1" id="desktop-nav">
+        <button data-screen="dashboard" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">Dashboard</button>
+        <button data-screen="gallery" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">Library</button>
+        <button data-screen="settings" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">Settings</button>
+      </nav>
+      <div id="connection-badge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+        Not configured
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 pb-24 sm:pb-8">
+    <!-- Screen 1: Dashboard (Upload + Recent Media) -->
+    <section id="screen-dashboard" class="screen space-y-5">
+      <div>
+        <h1 class="text-xl font-bold text-slate-900">Dashboard</h1>
+        <p class="text-sm text-slate-500">Take a photo, record video, or upload from gallery</p>
+      </div>
+
+      <!-- Setup Banner (shown when unconfigured) -->
+      <div id="dashboard-setup-banner" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-semibold text-amber-900">Cloudinary not configured</h2>
+          <p class="text-xs text-amber-700 mt-0.5">Add your Cloud name, API key, and API secret in Settings to start uploading.</p>
+        </div>
+        <button onclick="window.app.navigate('settings')" class="shrink-0 bg-amber-600 hover:bg-amber-700 text-white text-xs font-medium px-3 py-1.5 rounded-lg">
+          Open Settings
+        </button>
+      </div>
+
+      <!-- Image Quality Option -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <p class="text-xs font-semibold text-slate-800">Image Resolution &amp; Size</p>
+          <p class="text-[11px] text-slate-500">Reduced (1280px, compressed) is faster and ideal for LLM reading</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <label class="flex items-center gap-1.5 text-xs font-medium text-slate-700 cursor-pointer">
+            <input type="radio" name="upload-quality" value="reduced" checked class="accent-blue-600" />
+            <span>Reduced</span>
+          </label>
+          <label class="flex items-center gap-1.5 text-xs font-medium text-slate-700 cursor-pointer">
+            <input type="radio" name="upload-quality" value="original" class="accent-blue-600" />
+            <span>Keep original</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Drop Zone (Camera by default on mobile) -->
+      <div id="drop-zone" class="bg-white border-2 border-dashed border-slate-300 rounded-2xl p-8 text-center cursor-pointer hover:border-blue-500 hover:bg-blue-50/40 transition">
+        <input type="file" id="file-input" accept="image/*" capture="environment" class="hidden" />
+        <input type="file" id="gallery-file-input" multiple accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime,video/webm" class="hidden" />
+        <div class="mx-auto w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <p class="text-sm font-medium text-slate-800">Tap to take a photo</p>
+        <p class="text-xs text-slate-400 mt-1">Opens camera • Or drag &amp; drop files here</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" id="btn-record-video" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-medium py-2.5 px-4 rounded-xl transition">
+          Record video
+        </button>
+        <button type="button" id="btn-choose-gallery" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-medium py-2.5 px-4 rounded-xl transition">
+          Choose from gallery / files
+        </button>
+      </div>
+      <input type="file" id="video-file-input" accept="video/*" capture="environment" class="hidden" />
+
+      <!-- Upload Queue / Progress -->
+      <div id="upload-queue" class="space-y-2.5"></div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-3 gap-3">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4">
+          <p class="text-xs font-medium text-slate-500">Images</p>
+          <p id="stat-images" class="text-2xl font-bold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4">
+          <p class="text-xs font-medium text-slate-500">Videos</p>
+          <p id="stat-videos" class="text-2xl font-bold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4">
+          <p class="text-xs font-medium text-slate-500">Storage</p>
+          <p id="stat-storage" class="text-2xl font-bold text-slate-900 mt-1">0 MB</p>
+        </div>
+      </div>
+
+      <!-- Recent Uploads -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-semibold text-slate-900">Recent Uploads</h2>
+          <button onclick="window.app.navigate('gallery')" class="text-xs font-medium text-blue-600 hover:underline">View all</button>
+        </div>
+        <div id="dashboard-recent" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 3: Media Library -->
+    <section id="screen-gallery" class="screen hidden space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 class="text-xl font-bold text-slate-900">Media Library</h1>
+          <p class="text-sm text-slate-500">Cached uploads from this device</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="gallery-search" type="search" placeholder="Search filename..." class="w-full sm:w-48 px-3 py-1.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="flex items-center gap-2">
+        <button data-filter="all" class="filter-btn active px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-900 text-white">All</button>
+        <button data-filter="image" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-white border border-slate-200 text-slate-600">Images</button>
+        <button data-filter="video" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-white border border-slate-200 text-slate-600">Videos</button>
+      </div>
+
+      <!-- Grid -->
+      <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+    </section>
+
+    <!-- Screen 4: Settings -->
+    <section id="screen-settings" class="screen hidden space-y-5">
+      <div>
+        <h1 class="text-xl font-bold text-slate-900">Settings</h1>
+        <p class="text-sm text-slate-500">Connect your personal Cloudinary account</p>
+      </div>
+
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-800 space-y-1">
+        <p class="font-semibold text-amber-900">Security Disclosure</p>
+        <p>PaperBridge has no backend. Your Cloudinary API secret is stored in this browser's LocalStorage to sign uploads directly from your device. Anyone who can inspect your browser profile or local storage can read it. Use this only on personal devices.</p>
+      </div>
+
+      <form id="settings-form" class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Cloud Name</label>
+          <input id="cfg-cloud-name" type="text" required placeholder="e.g. my-cloud" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">API Key</label>
+          <input id="cfg-api-key" type="text" required placeholder="Cloudinary API Key" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">API Secret</label>
+          <input id="cfg-api-secret" type="password" required placeholder="Cloudinary API Secret" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Target Folder</label>
+          <input id="cfg-folder" type="text" value="paperbridge" placeholder="paperbridge" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Auto-delete old media (on open)</label>
+          <select id="cfg-auto-delete" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="0">Off</option>
+            <option value="1">After 1 hour</option>
+            <option value="24">After 24 hours</option>
+            <option value="168">After 7 days</option>
+            <option value="720">After 30 days</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-2">
+          <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-xl transition">
+            Save Configuration
+          </button>
+          <button type="button" id="btn-test-conn" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-medium px-4 py-2 rounded-xl transition">
+            Test Connection
+          </button>
+          <button type="button" id="btn-clear-creds" class="ml-auto text-red-600 hover:bg-red-50 text-sm font-medium px-3 py-2 rounded-xl transition">
+            Remove Credentials
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav id="mobile-nav" class="sm:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 flex justify-around items-center h-16 z-30">
+    <button data-screen="dashboard" class="nav-btn flex flex-col items-center gap-0.5 text-xs font-medium text-slate-500">
+      <span>Dashboard</span>
+    </button>
+    <button data-screen="gallery" class="nav-btn flex flex-col items-center gap-0.5 text-xs font-medium text-slate-500">
+      <span>Library</span>
+    </button>
+    <button data-screen="settings" class="nav-btn flex flex-col items-center gap-0.5 text-xs font-medium text-slate-500">
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <!-- Preview Modal -->
+  <div id="preview-modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-xl">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100">
+        <p id="modal-title" class="text-sm font-semibold text-slate-900 truncate"></p>
+        <button id="modal-close" class="text-slate-400 hover:text-slate-700 text-lg leading-none px-2">&times;</button>
+      </div>
+      <div id="modal-body" class="bg-slate-950 flex items-center justify-center max-h-[60vh] overflow-hidden"></div>
+      <div class="p-3 flex items-center justify-end gap-2 bg-slate-50 border-t border-slate-100">
+        <button id="modal-copy-url" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium px-3 py-1.5 rounded-lg">Copy URL</button>
+        <button id="modal-delete" class="bg-red-50 hover:bg-red-100 text-red-600 text-xs font-medium px-3 py-1.5 rounded-lg">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
