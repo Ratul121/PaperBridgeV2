@@ -40,8 +40,8 @@ PaperBridgeV2/
 
 2. **Host the Website on GitHub Pages:**
    - Go to your repository on GitHub → **Settings** → **Pages**.
-   - Under **Build and deployment**, set **Source** to **Deploy from a branch** (or use a GitHub Action to deploy `/website`).
-   - If deploying from a branch, either serve from `main` and open `https://<your-username>.github.io/<your-repo>/website/`, or configure a GitHub Pages workflow to publish `website/` at the root.
+   - **Recommended (GitHub Actions):** Under **Build and deployment**, set **Source** to **GitHub Actions**. The included [pages.yml](.github/workflows/pages.yml) workflow will automatically deploy `website/` to `https://<your-username>.github.io/<your-repo>/`.
+   - **Alternative (Deploy from a branch):** Set **Source** to **Deploy from a branch**, choose `main` and `/ (root)`, then open `https://<your-username>.github.io/<your-repo>/website/`.
 
 3. **Run Locally (Optional):**
    ```bash
